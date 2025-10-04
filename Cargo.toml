@@ -1,0 +1,34 @@
+[package]
+name = "verve"
+version = "0.1.0"
+edition = "2021"
+description = "A system information tool for Windows, inspired by neofetch"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "cargo"] }
+sysinfo = "0.32"
+winreg = "0.52"
+windows = { version = "0.58", features = [
+    "Win32_System_SystemInformation",
+    "Win32_System_Power",
+    "Win32_Foundation",
+        "Win32_NetworkManagement_IpHelper",
+        "Win32_System_Registry",
+        "Win32_UI_WindowsAndMessaging",
+        "Win32_Graphics_Gdi",
+] }
+anyhow = "1.0"
+thiserror = "1.0"
+reqwest = { version = "0.12", features = ["json"] }
+tokio = { version = "1.0", features = ["full"] }
+colored = "2.1"
+term_size = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
