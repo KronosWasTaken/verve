@@ -19,7 +19,7 @@ A system information tool for Windows, inspired by neofetch. Verve displays syst
 
 2. **Clone and Build**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/KronosWasTaken/verve.git
    cd verve
    cargo build --release
    ```
